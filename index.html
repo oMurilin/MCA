@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE Tools — downloads</title>
+<meta name="description" content="Ferramentas de engenharia de linhas de transmissão. Instaladores dos programas da CSE Tools.">
+<style>
+  :root { --marinho:#0B1626; --marinho2:#13233A; --azul:#1D5FD1; --azul-escuro:#174DA9;
+          --ambar:#F5A524; --fundo:#F4F6F9; --sup:#FFFFFF; --borda:#DFE4EB; --texto:#0F1B2D;
+          --suave:#5A6A80; --fraco:#8A97A9; --inv:#E8EDF4; --inv2:#8C9BB0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--texto);
+         background:var(--fundo); line-height:1.5; }
+  .topo { background:var(--marinho); color:var(--inv); }
+  .topo .faixa { max-width:1080px; margin:0 auto; padding:56px 24px 64px; display:flex; gap:24px; align-items:center; }
+  .marca { width:72px; height:72px; flex:none; border-radius:16px; }
+  .topo h1 { margin:0; font-size:2.2rem; font-weight:600; letter-spacing:-.01em; }
+  .topo p { margin:.25rem 0 0; color:var(--inv2); font-size:1.05rem; }
+  .topo .empresa { color:var(--ambar); font-weight:600; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+  main { max-width:1080px; margin:-32px auto 0; padding:0 24px 48px; }
+  .grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+  .programa { background:var(--sup); border:1px solid var(--borda); border-radius:12px; padding:22px;
+              display:flex; flex-direction:column; gap:12px; box-shadow:0 1px 2px rgba(15,27,45,.05); }
+  .programa header { display:flex; gap:14px; align-items:center; }
+  .logo { width:52px; height:52px; flex:none; border-radius:12px; }
+  .programa h2 { margin:0; font-size:1.2rem; font-weight:600; }
+  .resumo { margin:0; color:var(--suave); font-size:.92rem; }
+  .programa > p { margin:0; color:var(--suave); font-size:.95rem; flex:1; }
+  .acoes { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  .baixar { background:var(--azul); color:#fff; text-decoration:none; font-weight:600; padding:10px 18px;
+            border-radius:8px; }
+  .baixar:hover { background:var(--azul-escuro); }
+  .meta { color:var(--fraco); font-size:.85rem; }
+  .indisponivel { color:var(--fraco); font-style:italic; }
+  details { border-top:1px solid var(--borda); padding-top:10px; font-size:.9rem; color:var(--suave); }
+  summary { cursor:pointer; color:var(--azul); font-weight:600; }
+  details ul { margin:.5rem 0; padding-left:1.2rem; }
+  .hash code { font-size:.75rem; word-break:break-all; }
+  section.ajuda { margin-top:36px; background:var(--sup); border:1px solid var(--borda); border-radius:12px; padding:22px 26px; }
+  section.ajuda h2 { margin-top:0; font-size:1.15rem; }
+  section.ajuda ol { padding-left:1.2rem; color:var(--suave); }
+  footer { text-align:center; color:var(--fraco); font-size:.85rem; padding:24px; }
+  @media (max-width:560px) { .topo .faixa { padding:36px 20px 52px; } .topo h1 { font-size:1.7rem; } }
+</style>
+</head>
+<body>
+<div class="topo"><div class="faixa"><svg class="marca" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M6 17 Q14 31 21 21" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 21 Q50 31 58 17" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 12 V53" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M20 20 H44" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M25 29 H39" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M23 53 H41" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+</svg><div>
+  <div class="empresa">Connect Sistemas de Energia</div>
+  <h1>CSE Tools</h1>
+  <p>Ferramentas de engenharia de linhas de transmissão</p>
+</div></div></div>
+<main>
+  <div class="grade">
+    <article class="programa">
+      <header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M15 16 Q32 34 49 16" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M15 12 V47 M49 12 V41" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 16 H20 M44 16 H54" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M5 50 L15 47 L27 52 L38 44 L49 41 L59 45" fill="none" stroke="#F5A524" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg><div><h2>CSE-CADD</h2><p class="resumo">Topografia, traçado, perfil, estruturas e locação de LT</p></div></header>
+      <p>Projeto de linhas de transmissão do levantamento à locação: topografia, traçado, perfil, catenárias, estruturas, distâncias de segurança e saídas para o campo.</p>
+      <div class="acoes"><span class="indisponivel">Download em breve</span></div>
+      
+    </article>
+    <article class="programa">
+      <header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M6 17 Q14 31 21 21" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 21 Q50 31 58 17" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 12 V53" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M20 20 H44" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M25 29 H39" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+  <path d="M23 53 H41" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+</svg><div><h2>Cargas Nominais</h2><p class="resumo">Cargas nominais de estruturas em poste de concreto</p></div></header>
+      <p>Lê os relatórios do PLS-CADD, calcula os esforços por hipótese e escolhe a carga nominal comercial de cada poste, com memorial de cálculo.</p>
+      <div class="acoes"><a class="baixar" href="https://my.microsoftpersonalcontent.com/personal/623af89cf14ae2bf/_layouts/15/download.aspx?share=IQAsdgVPgigDTI-RYJ9ejwBgASe-zzIufFDu3Burp8qOo7g" download="CargasNominais-Setup-1.1.exe">Baixar instalador</a><span class="meta">Versão 1.1 · 17/12/2026 · 26 MB · Windows 10/11</span></div>
+      <details><summary>Novidades da 1.1</summary><ul><li>Licença por computador: na primeira abertura, envie à MCA o código mostrado e ative com a chave recebida (Sobre › Licença… mostra a situação e troca a chave).</li><li>Hipóteses alinhadas à planilha de Carga Nominal (A) de 16/12/2026:</li><li>construção: vertical = maior entre 2·(Vp·W + Pc) + Pa e 1,5·(0,7·Vp·W + Pa + Pc + 1,25·T·cos 70°); peso adicional de montagem 250 kgf por fase (100 kgf nas SU2, SU2D e 2xSU2) e 100 kgf no para-raios;</li><li>ruptura do condutor: cabos intactos com todo o peso e longitudinal |T vante − T ré|; condutor rompido com 0,7 do peso e longitudinal 1,5·T; CN × 0,7 nas SU2 e SU2D;</li><li>nova hipótese de ruptura do para-raios (para-raios rompido com longitudinal 1,0·T);</li><li>nova hipótese EDS, informativa (não entra na CN final);</li><li>CN adotada = menor carga comercial que atende (1500, 1600, 2000, 2600, 3000, 4000, 5000 daN); postes de 30 m no mínimo 3000; acima de 5000 o programa avisa &quot;rever a solução&quot;.</li><li>&quot;Usar critérios da v0.1&quot; continua reproduzindo o cálculo antigo.</li><li>Arquivo › Salvar / Abrir: projeto .cnom com os relatórios do PLS-CADD já lidos, os cabos associados, os parâmetros e os critérios (abre mesmo sem os XMLs). Duplo clique abre.</li><li>Instalador e atualização automática (Sobre › Verificar atualizações).</li></ul><p class="hash">SHA-256 do instalador: <code>7264db47e37745895ce6fdddfcb6989e31704e7cf76e13d536b1c5e8ada03f4d</code></p></details>
+    </article>
+    <article class="programa">
+      <header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M17 11 L25 23 M47 11 L39 23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M11 25 H53" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M25 25 L28 51 M39 25 L36 51 M26.5 38 L36 51 M37.5 38 L28 51" stroke="#FFFFFF" stroke-width="2.6"
+        stroke-linecap="round" fill="none"/>
+  <path d="M11 25 V33 M53 25 V33 M32 25 V33" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 54 H42" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+</svg><div><h2>Carregamentos</h2><p class="resumo">Árvores de carregamento de torres pela IEC 60826</p></div></header>
+      <p>Vento pela IEC 60826, trações por mudança de estado e hipóteses de carga por cabo, com as árvores desenhadas sobre a silhueta da torre e relatório em Word.</p>
+      <div class="acoes"><a class="baixar" href="https://my.microsoftpersonalcontent.com/personal/623af89cf14ae2bf/_layouts/15/download.aspx?share=IQB3kNIvKxhTTJMrIUo1Fe4rAUcKuC5B8AZv0NCB04pFt3I" download="Carregamentos-Setup-1.1.exe">Baixar instalador</a><span class="meta">Versão 1.1 · 17/12/2026 · 47 MB · Windows 10/11</span></div>
+      <details><summary>Novidades da 1.1</summary><ul><li>Licença por computador: na primeira abertura, envie à MCA o código mostrado e ative com a chave recebida (Sobre › Licença… mostra a situação e troca a chave).</li><li>Instalador e atualização automática (Sobre › Verificar atualizações).</li><li>Duplo clique num arquivo .carg abre o projeto no programa.</li></ul><p class="hash">SHA-256 do instalador: <code>7cf8b5e3316a46d7a14777fb5b7dd2f5da942d21fb95cf9df36c6bd56a9c265d</code></p></details>
+    </article>
+    <article class="programa">
+      <header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M5 11 Q32 29 59 11" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 25 L22 37 H27.5 L19 47 H45 L36.5 37 H42 Z" fill="#FFFFFF" stroke="#FFFFFF"
+        stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 47 V53" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M21 53 H43" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+</svg><div><h2>Áreas de Corte</h2><p class="resumo">Áreas de corte seletivo a partir do TreeClear do PLS-CADD</p></div></header>
+      <p>Transforma os pontos de vegetação do PLS-CADD em áreas de corte numeradas, com KMZ, DXF e planilha.</p>
+      <div class="acoes"><a class="baixar" href="https://my.microsoftpersonalcontent.com/personal/623af89cf14ae2bf/_layouts/15/download.aspx?share=IQCcup908I3ESocOpR3_1fI9AfH8P87qrOxGK4tq0vm4F0g" download="AreasCorte-Setup-1.1.exe">Baixar instalador</a><span class="meta">Versão 1.1 · 17/12/2026 · 46 MB · Windows 10/11</span></div>
+      <details><summary>Novidades da 1.1</summary><ul><li>Licença por computador: na primeira abertura, envie à MCA o código mostrado e ative com a chave recebida (Sobre › Licença… mostra a situação e troca a chave).</li><li>Instalador e atualização automática (Sobre › Verificar atualizações).</li></ul><p class="hash">SHA-256 do instalador: <code>e8e874eebc8e62238dcbdd510c691f9c1801e6ed2b030315200ad2ef06255ca3</code></p></details>
+    </article>
+    <article class="programa">
+      <header><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0B1626"/>
+  <path d="M5 13 Q22 29 38 13" fill="none" stroke="#F5A524" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 12 V38" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="43" cy="45" r="7.5" fill="#FFFFFF"/>
+  <path d="M43 24 V45" stroke="#F5A524" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43" cy="45" r="4" fill="#F5A524"/>
+  <path d="M12 41 Q15 36 12 31 M21 45 Q24 40 21 35" fill="none" stroke="#FFFFFF" stroke-width="2.4"
+        stroke-linecap="round" opacity="0.75"/>
+</svg><div><h2>IEEE 738</h2><p class="resumo">Temperatura e ampacidade de condutores aéreos</p></div></header>
+      <p>Balanço térmico da IEEE Std 738: ampacidade, temperatura do condutor e regime transitório.</p>
+      <div class="acoes"><a class="baixar" href="https://my.microsoftpersonalcontent.com/personal/623af89cf14ae2bf/_layouts/15/download.aspx?share=IQAalvJNaipXT5zvbD7Ii3VhAdnAwCSgSG-fEPwi1jM8IS8" download="IEEE738-Setup-1.0.exe">Baixar instalador</a><span class="meta">Versão 1.0 · 16/12/2026 · 24 MB · Windows 10/11</span></div>
+      <details><summary>Novidades da 1.0</summary><ul><li>Licença por computador: na primeira abertura, envie à MCA o código mostrado e ative com a chave recebida (Sobre › Licença… mostra a situação e troca a chave).</li><li>Nova versão em Python, com a identidade visual da suíte CSE Tools, no lugar do IEEE738_GUI 0.2 (Java).</li><li>Conferido com o exemplo do Anexo B da IEEE 738 (Drake a 100 °C: 1025 A).</li><li>Transitório integrado ao longo de uma duração (antes: só um passo).</li><li>Instalador e atualização automática (Sobre › Verificar atualizações).</li></ul><p class="hash">SHA-256 do instalador: <code>80b6b33146b898e078ce57350b43dc8dfbe658d791ca12e61c875e6de01ea673</code></p></details>
+    </article>
+  </div>
+  <section class="ajuda">
+    <h2>Instalação e ativação</h2>
+    <ol>
+      <li>Baixe o instalador do programa e execute-o. Não precisa de administrador: o programa é instalado só para o seu usuário.
+          Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações › Executar assim mesmo</b>.</li>
+      <li>Na primeira abertura aparece a tela <b>Ativação da licença</b> com o código do seu computador.
+          Clique em <b>Copiar</b> e envie o código à CSE, com o seu nome / empresa e o nome do programa.</li>
+      <li>Você recebe um arquivo <code>.lic</code> (ou um texto que começa com <code>CSE1-</code>). Na mesma tela, clique em
+          <b>Abrir arquivo…</b> (ou cole o texto) e em <b>Ativar</b>.</li>
+      <li>Novas versões são avisadas pelo próprio programa ao abrir (ou em <b>Sobre › Verificar atualizações</b>).</li>
+    </ol>
+  </section>
+</main>
+<footer>CSE Tools · Connect Sistemas de Energia · página atualizada em 17/12/2026</footer>
+</body>
+</html>

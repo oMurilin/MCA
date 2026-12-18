@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CSE Tools — emitir licença</title>
+<style>
+  :root { --marinho:#0B1626; --azul:#1D5FD1; --azul-escuro:#174DA9; --ambar:#F5A524; --fundo:#F4F6F9; --borda:#DFE4EB;
+          --texto:#0F1B2D; --suave:#5A6A80; --fraco:#8A97A9; --ok:#12875A; --ok-suave:#E2F4EC; --erro:#C23434;
+          --erro-suave:#FBE8E8; --alerta:#B87100; --alerta-suave:#FDF1DC; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background:var(--fundo);
+         color:var(--texto); line-height:1.45; }
+  header { background:var(--marinho); color:#E8EDF4; padding:18px 20px; }
+  header b { color:var(--ambar); }
+  main { max-width:560px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+  .cartao { background:#fff; border:1px solid var(--borda); border-radius:12px; padding:16px; }
+  h2 { font-size:1.05rem; margin:0 0 10px; }
+  label { display:block; font-size:.85rem; color:var(--suave); margin:10px 0 4px; }
+  input, select, textarea { width:100%; font:inherit; padding:10px 12px; border:1px solid #C6CFDB; border-radius:8px;
+                            background:#fff; color:var(--texto); }
+  textarea { min-height:90px; font-family:Consolas, monospace; font-size:.8rem; word-break:break-all; }
+  #codigo { font-family:Consolas, monospace; letter-spacing:.04em; text-transform:uppercase; }
+  button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:11px 16px; cursor:pointer;
+           background:#E8F0FD; color:var(--azul); }
+  button.principal { background:var(--azul); color:#fff; width:100%; margin-top:14px; }
+  button:disabled { opacity:.5; cursor:default; }
+  .linha { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .aviso { border-radius:8px; padding:10px 12px; font-size:.9rem; margin-top:10px; }
+  .ok { background:var(--ok-suave); color:var(--ok); } .erro { background:var(--erro-suave); color:var(--erro); }
+  .alerta { background:var(--alerta-suave); color:var(--alerta); }
+  .oculto { display:none; }
+  small, .legenda { color:var(--fraco); font-size:.8rem; }
+  table { width:100%; border-collapse:collapse; font-size:.8rem; }
+  td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--borda); vertical-align:top; }
+</style>
+</head>
+<body>
+<header><b>CSE Tools</b> · emitir licença</header>
+<main>
+
+  <section class="cartao" id="secao-chave">
+    <h2>1. Chave de emissão</h2>
+    <div id="sem-chave">
+      <p class="legenda">Importe uma vez o arquivo <code>chave-celular.cse</code> (gerado no PC pelo
+        <i>Exportar chave para o celular.bat</i>). Ele fica guardado só neste navegador, cifrado com a sua senha.</p>
+      <label for="arquivo">Arquivo da chave</label>
+      <input type="file" id="arquivo" accept=".cse,application/json,text/plain">
+      <label for="colar">…ou cole o conteúdo do arquivo</label>
+      <textarea id="colar" placeholder='{"formato":"cse-chave-celular", …}'></textarea>
+      <button id="importar">Guardar chave neste aparelho</button>
+    </div>
+    <div id="com-chave" class="oculto">
+      <p class="legenda" id="info-chave"></p>
+      <div class="linha"><button id="esquecer">Apagar a chave deste aparelho</button></div>
+    </div>
+    <div id="msg-chave"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>2. Licença</h2>
+    <label for="programa">Programa</label>
+    <select id="programa">
+      <option value="CargasNominais">Cargas Nominais</option>
+      <option value="Carregamentos">Carregamentos</option>
+      <option value="AreasCorte">Áreas de Corte</option>
+      <option value="IEEE738">IEEE 738</option>
+      <option value="CSE-CADD">CSE-CADD</option>
+    </select>
+    <label for="codigo">Código do computador (mostrado na tela de ativação)</label>
+    <input id="codigo" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <label for="nome">Usuário / empresa</label>
+    <input id="nome" placeholder="Fulano / Empresa" autocomplete="off">
+    <label for="validade">Validade (vazio = sem vencimento)</label>
+    <input id="validade" type="date">
+    <label for="senha">Senha da chave</label>
+    <input id="senha" type="password" autocomplete="current-password">
+    <button class="principal" id="emitir">Emitir licença</button>
+    <div id="msg-emitir"></div>
+  </section>
+
+  <section class="cartao oculto" id="secao-resultado">
+    <h2>3. Enviar ao usuário</h2>
+    <p class="legenda" id="resumo"></p>
+    <textarea id="resultado" readonly></textarea>
+    <div class="linha">
+      <button id="copiar">Copiar chave</button>
+      <button id="compartilhar">Compartilhar…</button>
+      <button id="baixar">Baixar .lic</button>
+    </div>
+    <p class="legenda">O usuário cola o texto (ou abre o .lic) na tela <b>Ativação da licença</b> e clica em <b>Ativar</b>.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>Emitidas neste aparelho</h2>
+    <div id="registro"></div>
+    <div class="linha"><button id="exportar">Exportar registro (CSV)</button></div>
+    <p class="legenda">Junte este registro ao <code>emitidas-suite.csv</code> do cofre quando estiver no PC.</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+// Chave pública das licenças (a mesma do CSE-CADD e de identidade_lt.licenca).
+const CHAVE_PUBLICA = "JEzN/QQAhQjfIu2ipavMmHcZlfBQz7WQs4Mt9JIxE2c=";
+const NOMES = { CargasNominais: "Cargas Nominais", Carregamentos: "Carregamentos", AreasCorte: "Áreas de Corte",
+                IEEE738: "IEEE 738", "CSE-CADD": "CSE-CADD" };
+const GUARDA = "cse-chave-celular", REGISTRO = "cse-emitidas";
+const $ = (id) => document.getElementById(id);
+let chavePrivada = null;   // CryptoKey depois da primeira senha certa (só enquanto a página está aberta)
+let ultima = null;
+
+const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const deB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+const b64url = (bytes) => b64(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+function mensagem(onde, texto, tipo) {
+  $(onde).innerHTML = texto ? `<div class="aviso ${tipo}"></div>` : "";
+  if (texto) $(onde).firstChild.textContent = texto;
+}
+
+function normalizarCodigo(t) {
+  const s = t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return (s.match(/.{1,4}/g) || []).join("-");
+}
+
+// Mesma serialização de dados_para_assinar (Python: json.dumps(sort_keys=True, separators=(",", ":"),
+// ensure_ascii=False)). CSE-CADD usa o formato 1 (sem "programa"); a suíte, o 2.
+function dadosParaAssinar(l) {
+  const j = JSON.stringify;
+  if (l.programa === "CSE-CADD")
+    return `{"emitida":${j(l.emitida)},"id":${j(l.id)},"maquina":${j(l.maquina)},"nome":${j(l.nome)},"v":1,"validade":${j(l.validade)}}`;
+  return `{"emitida":${j(l.emitida)},"id":${j(l.id)},"maquina":${j(l.maquina)},"nome":${j(l.nome)},"programa":${j(l.programa)},"v":2,"validade":${j(l.validade)}}`;
+}
+
+function arquivoGuardado() {
+  try { return JSON.parse(localStorage.getItem(GUARDA) || "null"); } catch { return null; }
+}
+
+function mostrarChave() {
+  const a = arquivoGuardado();
+  $("sem-chave").classList.toggle("oculto", !!a);
+  $("com-chave").classList.toggle("oculto", !a);
+  if (a) {
+    $("info-chave").textContent = `Chave guardada neste aparelho (exportada em ${a.exportada || "?"}).`;
+    if (a.publica !== CHAVE_PUBLICA)
+      mensagem("msg-chave", "Atenção: esta não é a chave das licenças da CSE Tools. Os programas vão recusar as licenças emitidas com ela.", "alerta");
+  }
+}
+
+async function importar() {
+  try {
+    let texto = $("colar").value.trim();
+    if (!texto && $("arquivo").files[0]) texto = await $("arquivo").files[0].text();
+    const a = JSON.parse(texto);
+    if (a.formato !== "cse-chave-celular" || !a.cifrado || !a.sal || !a.iv) throw new Error("formato");
+    localStorage.setItem(GUARDA, JSON.stringify(a));
+    $("colar").value = "";
+    mensagem("msg-chave", "Chave guardada. Agora é só emitir.", "ok");
+    mostrarChave();
+  } catch {
+    mensagem("msg-chave", "Arquivo não reconhecido. Use o chave-celular.cse gerado no PC.", "erro");
+  }
+}
+
+async function abrirChave(senha) {
+  const a = arquivoGuardado();
+  if (!a) throw new Error("Importe a chave de emissão primeiro (passo 1).");
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(senha), "PBKDF2", false, ["deriveKey"]);
+  const aes = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: deB64(a.sal), iterations: a.iteracoes },
+                                            base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  let der;
+  try {
+    der = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(a.iv) }, aes, deB64(a.cifrado));
+  } catch { throw new Error("Senha errada."); }
+  try {
+    return await crypto.subtle.importKey("pkcs8", der, { name: "Ed25519" }, false, ["sign"]);
+  } catch { throw new Error("Este navegador não assina Ed25519. Atualize o navegador (Chrome 137+, Safari 17+ ou Firefox 129+)."); }
+}
+
+async function emitir() {
+  mensagem("msg-emitir", "", "");
+  try {
+    const programa = $("programa").value;
+    const maquina = normalizarCodigo($("codigo").value);
+    if (!/^[A-Z2-7]{4}(-[A-Z2-7]{4}){3}$/.test(maquina)) throw new Error("Código do computador inválido (formato XXXX-XXXX-XXXX-XXXX).");
+    const nome = $("nome").value.trim();
+    if (!nome) throw new Error("Preencha o usuário / empresa.");
+    const validade = $("validade").value || null;
+    if (!chavePrivada) chavePrivada = await abrirChave($("senha").value);
+    const hoje = new Date();
+    const emitida = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, "0")).join("");
+    const lic = { programa, maquina, nome, emitida, validade, id };
+    const dados = new TextEncoder().encode(dadosParaAssinar(lic));
+    const assinatura = await crypto.subtle.sign({ name: "Ed25519" }, chavePrivada, dados);
+    // confere com a chave pública dos programas antes de entregar
+    const pub = await crypto.subtle.importKey("raw", deB64(CHAVE_PUBLICA), { name: "Ed25519" }, false, ["verify"]);
+    const confere = await crypto.subtle.verify({ name: "Ed25519" }, pub, assinatura, dados);
+    const chave = "CSE1-" + b64url(dados) + "." + b64url(assinatura);
+    ultima = { ...lic, chave, arquivo: `${programa}_${nome.replace(/[^0-9A-Za-z]+/g, "_").replace(/^_|_$/g, "") || "licenca"}_${maquina}.lic` };
+    $("resultado").value = chave;
+    $("resumo").textContent = `${NOMES[programa]} · ${nome} · máquina ${maquina} · ${validade ? "válida até " + validade.split("-").reverse().join("/") : "sem vencimento"}`;
+    $("secao-resultado").classList.remove("oculto");
+    if (confere) {
+      const reg = JSON.parse(localStorage.getItem(REGISTRO) || "[]");
+      reg.push({ id, programa, emitida, nome, maquina, validade: validade || "", arquivo: ultima.arquivo });
+      localStorage.setItem(REGISTRO, JSON.stringify(reg));
+      mensagem("msg-emitir", "Licença emitida e conferida.", "ok");
+    } else {
+      mensagem("msg-emitir", "A chave importada não é a das licenças da CSE Tools: os programas vão recusar esta licença.", "alerta");
+    }
+    mostrarRegistro();
+    $("secao-resultado").scrollIntoView({ behavior: "smooth" });
+  } catch (e) {
+    if (String(e.message).startsWith("Senha")) chavePrivada = null;
+    mensagem("msg-emitir", e.message || String(e), "erro");
+  }
+}
+
+function mostrarRegistro() {
+  const reg = JSON.parse(localStorage.getItem(REGISTRO) || "[]");
+  if (!reg.length) { $("registro").innerHTML = '<p class="legenda">Nenhuma ainda.</p>'; return; }
+  const t = document.createElement("table");
+  t.innerHTML = "<tr><th>Data</th><th>Programa</th><th>Nome</th><th>Máquina</th></tr>";
+  for (const r of reg.slice().reverse()) {
+    const tr = t.insertRow();
+    for (const v of [r.emitida.split("-").reverse().join("/"), NOMES[r.programa] || r.programa, r.nome, r.maquina])
+      tr.insertCell().textContent = v;
+  }
+  $("registro").replaceChildren(t);
+}
+
+function baixar(nome, conteudo, tipo) {
+  const url = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: nome });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+$("importar").onclick = importar;
+$("esquecer").onclick = () => {
+  if (confirm("Apagar a chave de emissão deste aparelho? (O registro das emitidas continua.)")) {
+    localStorage.removeItem(GUARDA); chavePrivada = null; mensagem("msg-chave", "", ""); mostrarChave();
+  }
+};
+$("emitir").onclick = emitir;
+$("codigo").addEventListener("blur", () => { $("codigo").value = normalizarCodigo($("codigo").value); });
+$("copiar").onclick = async () => { await navigator.clipboard.writeText(ultima.chave); mensagem("msg-emitir", "Chave copiada.", "ok"); };
+$("compartilhar").onclick = async () => {
+  const texto = `Licença do ${NOMES[ultima.programa]} para ${ultima.nome}.\nNa tela "Ativação da licença", cole a chave abaixo e clique em Ativar:\n\n${ultima.chave}`;
+  const arquivo = new File([ultima.chave + "\n"], ultima.arquivo, { type: "text/plain" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [arquivo] })) await navigator.share({ files: [arquivo], text: texto });
+    else if (navigator.share) await navigator.share({ text: texto });
+    else { await navigator.clipboard.writeText(texto); mensagem("msg-emitir", "Mensagem copiada (este navegador não compartilha).", "ok"); }
+  } catch { /* compartilhamento cancelado */ }
+};
+$("baixar").onclick = () => baixar(ultima.arquivo, ultima.chave + "\n", "text/plain");
+$("exportar").onclick = () => {
+  const reg = JSON.parse(localStorage.getItem(REGISTRO) || "[]");
+  const linhas = [["id", "programa", "emitida", "nome", "maquina", "validade", "arquivo"]]
+    .concat(reg.map((r) => [r.id, r.programa, r.emitida, r.nome, r.maquina, r.validade, r.arquivo]));
+  const csv = "﻿" + linhas.map((l) => l.map((v) => /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(";")).join("\r\n") + "\r\n";
+  baixar("emitidas-celular.csv", csv, "text/csv");
+};
+mostrarChave();
+mostrarRegistro();
+</script>
+</body>
+</html>
